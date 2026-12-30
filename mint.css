@@ -62,7 +62,7 @@ article,#tools b,.practice #tools b,#brief,#channels a{background:var(--paper);b
 article h3{font-size:23px;letter-spacing:-.035em}
 article p,#examples p{font-size:15px;line-height:1.65}
 article small,#examples small{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
-.reel img{aspect-ratio:9/16;height:auto;max-height:none;background:#111312}
+.reel img{width:100%;aspect-ratio:9/16;height:auto;max-height:none;object-fit:cover;background:#111312}
 .reel:after{left:calc(50% - 22px);bottom:calc(50% - 22px);background:#11131290;border:1px solid #ffffff60}
 .frame:before{background:var(--wash);border:1px solid var(--border)}
 .sticker{background:#107d3b;box-shadow:0 8px 20px var(--shade)}
@@ -87,7 +87,7 @@ article small,#examples small{font-size:12px;font-weight:650;letter-spacing:.08e
  #filters{justify-content:center}
  #filters button{padding:9px 4px;min-height:42px}
  .reel{background:#111312}
- .reel img{max-height:75svh}
+
 }
 @media(prefers-reduced-motion:reduce){#avatar,.down{animation:none}html{scroll-behavior:auto}}
 
