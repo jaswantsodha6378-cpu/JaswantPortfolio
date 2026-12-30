@@ -39,6 +39,7 @@ if(avatar){
  avatar.textContent=p.name.trim().split(/ +/).map(x=>x[0]).slice(0,2).join('')
  if(p.photo){
   const photo=new Image()
+  photo.fetchPriority='low'
   photo.alt=p.name
   photo.onload=()=>avatar.replaceChildren(photo)
   const illustrated=p.photo==='assets/jaswant.png'

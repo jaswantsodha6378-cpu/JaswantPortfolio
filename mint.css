@@ -45,6 +45,10 @@ h1 em,h2 em,h3 em,.mast em,.reach em,#name em{font:italic 400 1em/1 "Source Seri
 .fan{width:100%;position:relative;display:grid;place-items:center;touch-action:pan-y}
 .fan video,.wing{grid-area:1/1;aspect-ratio:9/16;height:auto;overflow:hidden;border-radius:clamp(16px,2vw,24px);border:1px solid #fff9;background:#101312;box-shadow:0 24px 52px #10211729}
 .fan video{width:54%;max-height:none;position:relative;z-index:1;accent-color:#16a34a;object-fit:contain}
+.play-reel{grid-area:1/1;z-index:2;width:54%;aspect-ratio:9/16;display:grid;place-items:center;padding:0;background:transparent;border:0;border-radius:18px}
+.play-reel[hidden]{display:none}
+.play-reel span{display:grid;place-items:center;border-radius:50%;width:50px;height:50px;color:white;background:#101312a8;border:1px solid #fff9;backdrop-filter:blur(6px);transition:background .2s}
+.play-reel:hover span,.play-reel:focus-visible span{background:#11873d}
 .wing{width:40%;padding:0;transform:translateX(-49%) rotate(-8deg);transition:filter .25s;filter:brightness(.78)}
 .wing.right{transform:translateX(49%) rotate(8deg)}
 .wing img{width:100%;height:100%;object-fit:cover;display:block}

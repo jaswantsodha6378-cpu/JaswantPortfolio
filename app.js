@@ -67,7 +67,12 @@ function openProject(project){
 }
 $('#close').onclick=()=>dialog.close()
 dialog.onclose=()=>{
- media.querySelector('video')?.pause()
+ const video=media.querySelector('video')
+ if(video){
+  video.pause()
+  video.removeAttribute('src')
+  video.load()
+ }
  media.replaceChildren()
 }
 $('#prev').onclick=()=>change(-1)

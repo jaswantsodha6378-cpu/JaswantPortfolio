@@ -16,21 +16,36 @@
  if(!clips.length){stage.hidden=true;return}
  const fan=stage.querySelector('.fan'),player=fan.querySelector('video')
  const wings=fan.querySelectorAll('button'),steps=stage.querySelectorAll('.stepper button')
- const motion=matchMedia('(prefers-reduced-motion: reduce)')
- let current=0, visible=false, resume=!motion.matches && !navigator.connection?.saveData
- function play(){if(visible && resume && !document.hidden && !document.querySelector('dialog[open]'))player.play().catch(()=>{})}
+ const trigger=fan.querySelector('.play-reel')
+ let current=0
+ // No MP4 request until the visitor chooses a reel.
+ function release(){
+  if(player.hasAttribute('src')){
+   player.pause()
+   player.removeAttribute('src')
+   player.load()
+  }
+  player.controls=false
+  trigger.hidden=false
+ }
+ trigger.onclick=()=>{
+  trigger.hidden=true
+  player.controls=true
+  player.src=clips[current].video
+  player.play().catch(err=>{if(err.name!=='AbortError')release()})
+ }
  function show(offset){
   current=(current+offset+clips.length)%clips.length
   const clip=clips[current]
+  release()
   player.poster=clip.cover
-  player.src=clip.video
+  trigger.setAttribute('aria-label','Play '+clip.title)
   player.setAttribute('aria-label',clip.title)
   stage.querySelector('output').textContent=(current+1)+' / '+clips.length
   wings.forEach((button,i)=>{
    button.querySelector('img').src=clips[(current+(i?1:-1)+clips.length)%clips.length].cover
   })
-  if(offset)resume=true
-  play()
+
  }
  for(const pair of [wings,steps])pair.forEach((el,i)=>el.onclick=()=>show(i?1:-1))
  let start
@@ -45,14 +60,12 @@
   start=null
  },{passive:false})
  show(0)
- function pause(){resume=!player.paused;player.pause()}
  new IntersectionObserver(([entry])=>{
-  if(entry.isIntersecting){visible=true;play()}
-  else if(visible){visible=false;pause()}
- },{threshold:.25}).observe(stage)
- document.addEventListener('visibilitychange',()=>{if(visible)document.hidden?pause():play()})
+  if(!entry.isIntersecting)release()
+ }).observe(stage)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)player.pause()})
  const modal=document.querySelector('dialog')
- new MutationObserver(()=>{if(modal.open)player.pause()}).observe(modal,{attributes:true,attributeFilter:['open']})
+ new MutationObserver(()=>{if(modal.open)release()}).observe(modal,{attributes:true,attributeFilter:['open']})
 })()
 // Reveal each item once, including new project cards created by filters.
 ;(() => {
