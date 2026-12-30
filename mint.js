@@ -15,7 +15,7 @@
  const clips=window.profile.projects.filter(x=>x.video).slice(0,3)
  if(!clips.length){stage.hidden=true;return}
  const fan=stage.querySelector('.fan'),player=fan.querySelector('video')
- const wings=fan.querySelectorAll('button'),steps=stage.querySelectorAll('.stepper button')
+ const wings=fan.querySelectorAll('.wing'),steps=stage.querySelectorAll('.stepper button')
  const trigger=fan.querySelector('.play-reel')
  let current=0
  // No MP4 request until the visitor chooses a reel.
