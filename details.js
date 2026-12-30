@@ -1,0 +1,32 @@
+window.profile = {
+  name: "Jaswant Singh",
+  intro: "I’m a Video Editor, Graphic Designer and UI/UX Designer. I create videos, brand identities and digital experiences.",
+  about: "Hi, I’m Jaswant Singh, a Video Editor, Graphic Designer and UI/UX Designer with 1.2 years of experience in visual storytelling and digital design. My work spans video editing, AI video production, branding, social media creatives, digital advertising, and website and mobile app design.\n\nFrom crafting cinematic edits and engaging visuals to designing seamless user experiences, I bring ideas to life through creativity, attention to detail, and a user-focused approach.",
+  photo: "assets/jaswant.png",
+  email: "jssodha637@gmail.com",
+  whatsapp: "+91 63780 84739",
+  linkedin: "",
+  instagram: "",
+  behance: "",
+  resume: "",
+  tools: "Premiere Pro, CapCut, Photoshop, Figma, ChatGPT, Gemini, Leonardo AI, Google Flow, Claude, Kling AI, Higgsfield, Seedance AI",
+  projects: [
+    {title:"Motion Graphics Explainer",category:"Video Editing",duration:"0:30",description:"I cut between a presenter and hospital scenes, using Hindi captions to highlight the key points.",cover:"assets/topup-cover.jpg",video:"assets/bimamarket.mp4"},
+    {title:"Travel Ad Motion Graphics",category:"Video Editing",duration:"0:37",description:"A trip cancellation explainer with animated Hindi captions and graphics for flight tickets, hotel bookings and other prepaid expenses.",cover:"assets/trip-cancellation.jpg",video:"assets/trip-cancellation.mp4"},
+    {title:"Kinetic Typography Reel",category:"Video Editing",duration:"0:58",description:"Animated text, cutouts and a purple colour palette break down customer targeting for founders.",cover:"assets/founders.jpg",video:"assets/founders.mp4"},
+    {title:"JPLoft Restaurant App",category:"Video Editing",duration:"0:30",description:"A restaurant app promo that moves from handwritten orders to a phone demo of ordering and payments.",cover:"assets/jploft.jpg",video:"assets/jploft.mp4"},
+    {title:"Agent & Customer — AI Video",category:"Video Editing",duration:"1:00",description:"A split-screen conversation between an agent and a customer leads to a surprise at the hospital billing desk.",cover:"assets/agent-customer.jpg",video:"assets/agent-customer.mp4"},
+    {title:"Winter Is Coming — AI Video",category:"Video Editing",duration:"0:24",description:"Snowfall and fog set the scene for a BimaMarket reel featuring an AI presenter on a winter highway.",cover:"assets/winter.jpg",video:"assets/winter.mp4"},
+    {"title": "Automotive Posters", "category": "Graphic Design", "description": "Three sports car posters pairing bold typography with the colours and shapes of each car.", "cover": "assets/automotive-1.png", "slides": ["assets/automotive-1.png", "assets/automotive-2.png", "assets/automotive-3.png"], "count": 3, "unit": "posters", "labels": ["Ferrari 12Cilindri Spider", "Jaguar C-X16", "Porsche 911 Turbo S"]},
+    {title:"Future Profilez",category:"Graphic Design",description:"A four-page brochure presenting AI services, industry solutions and the team behind the work.",cover:"assets/brochure1.jpg",prefix:"brochure",count:4,unit:"pages",labels:["Front cover","Services","Industry solutions","Team and contact"]},
+    {title:"Social Media Creatives",category:"Graphic Design",description:"Insurance campaigns and festive posts, from a pet insurance visual to a Rakhi greeting.",cover:"assets/social1.jpg",prefix:"social",count:7,unit:"designs",labels:["Pet insurance","Insurance choices","Cargo cover","Eye test","Rakhi","Gandhi Jayanti","New Year"]},
+    {title:"Events & Posters",category:"Graphic Design",description:"Tournament announcements, sponsor artwork and a photo collage celebrating workplace events.",cover:"assets/events1.jpg",prefix:"events",count:3,unit:"designs",labels:["Tennis tournament","Tournament sponsors","May celebrations"]},
+    {title:"BimaMarket",category:"UI/UX Design",description:"I designed the homepage and quote forms for family health and term insurance.",cover:"assets/bima-cover.jpg",pages:[["Homepage","home",10952],["Health Insurance for Family","family",39100],["Term Insurance","term",54415]],link:"https://bimamarket.in/",prefix:"b",count:3,live:true},
+    {title:"Shagun Setu",category:"UI/UX Design",description:"An event planning platform with dashboards for admins to manage users and events, and for hosts to track guest responses.",cover:"assets/shagun-cover.jpg",link:"https://www.figma.com/proto/OgItehlLiWKgSvjSfUD7Or/Shagun--setu?node-id=2-288&t=jJf4cIR9gOLl2jOa-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",prototype:true,folder:"shagun",
+     pages:[["Homepage","page",10257],["Admin dashboard","screen2",1683],["Users","screen3",1374],["Event listings","screen4",1374],["Host dashboard","screen5",1683],["Event details","screen6",1738]]},
+    {title:"Flexewo",category:"UI/UX Design",description:"I designed a workspace search experience where teams can explore private offices, compare locations and review pricing.",cover:"assets/flexewo-cover.jpg",link:"https://www.figma.com/proto/Axg5mcPS6ATj9BWNaQ4dD5/Flexewo_Website?node-id=1-141&p=f&t=CFJ4zYcTVwexHR5w-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",prototype:true,folder:"flexewo",
+     pages:[["Homepage","view1",7804],["About Us","view2",4484],["Private Offices","view3",5605],["Our Locations","view4",4773],["Bandra Kurla Complex, Mumbai","view5",3211],["Plans & Pricing","view6",4123]]},
+    {title:"MakanMitra",category:"UI/UX Design",description:"I designed a mobile app for home seekers to explore nearby properties, compare mortgage rates and chat directly with sellers.",cover:"assets/makanmitra.jpg",folder:"makan",caseStudy:true,
+     pages:[["Full case study","study",21313],["Home search & property details","browse",1187],["Map & profile","map",1086],["Mortgage rates & payments","finance",1365],["Property types & seller chat","chat",1251]]}
+  ]
+};

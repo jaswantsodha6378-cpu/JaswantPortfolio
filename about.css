@@ -1,0 +1,21 @@
+
+main .practice{background:linear-gradient(115deg,var(--wash),var(--pink));padding:55px 5%}
+.practice #tools b{background:var(--bg);border-radius:12px}
+.practice h2,.examples h2{font-size:clamp(30px,3vw,44px);letter-spacing:-.05em}
+#examples{max-width:1110px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;text-align:left}
+#examples a{display:flex;flex-direction:column;gap:18px}
+#examples .sample{display:grid;place-items:center;aspect-ratio:1.55;border-radius:18px;background:linear-gradient(135deg,var(--wash),var(--pink));overflow:hidden;transition:transform .25s}
+#examples .sample img{display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;grid-area:1/1}
+#examples .sample{grid-template: minmax(0,1fr) / minmax(0,1fr)}
+#examples a:first-child .sample{background:linear-gradient(125deg,#222041,#544380)}
+#examples a:nth-child(2) .sample{background:#006379}
+#examples a:nth-child(3) .sample{background:linear-gradient(125deg,#07133b,#003e53)}
+#examples small{font-weight:650;letter-spacing:.02em}
+#examples a:hover .sample{transform:translateY(-4px)}
+#examples h3{margin:7px 0 12px}
+#examples p{font-size:16px;margin:0}
+#examples strong{margin-top:auto;color:var(--blue)}
+@media(max-width:780px){
+#examples{grid-template-columns:1fr;max-width:460px;gap:42px}
+.practice #tools{gap:9px}
+}
