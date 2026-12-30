@@ -18,8 +18,17 @@
  const wings=fan.querySelectorAll('.wing'),steps=stage.querySelectorAll('.stepper button')
  const trigger=fan.querySelector('.play-reel')
  let current=0
- // No MP4 request until the visitor chooses a reel.
+ let inView=false, timer
+ function prime(){
+  clearTimeout(timer)
+  timer=setTimeout(()=>{
+   if(!inView || !canWarmVideo() || document.querySelector('dialog[open]') || player.hasAttribute('src'))return
+   player.preload='metadata'
+   player.src=clips[current].video
+  },300)
+ }
  function release(){
+  clearTimeout(timer)
   if(player.hasAttribute('src')){
    player.pause()
    player.removeAttribute('src')
@@ -31,7 +40,9 @@
  trigger.onclick=()=>{
   trigger.hidden=true
   player.controls=true
-  player.src=clips[current].video
+  clearTimeout(timer)
+  player.preload='auto'
+  if(!player.hasAttribute('src'))player.src=clips[current].video
   player.play().catch(err=>{if(err.name!=='AbortError')release()})
  }
  function show(offset){
@@ -39,6 +50,7 @@
   const clip=clips[current]
   release()
   player.poster=clip.cover
+  if(inView)prime()
   trigger.setAttribute('aria-label','Play '+clip.title)
   player.setAttribute('aria-label',clip.title)
   stage.querySelector('output').textContent=(current+1)+' / '+clips.length
@@ -61,8 +73,10 @@
  },{passive:false})
  show(0)
  new IntersectionObserver(([entry])=>{
-  if(!entry.isIntersecting)release()
- }).observe(stage)
+  inView=entry.isIntersecting
+  if(!inView)release()
+  else prime()
+ }).observe(player)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)player.pause()})
  const modal=document.querySelector('dialog')
  new MutationObserver(()=>{if(modal.open)release()}).observe(modal,{attributes:true,attributeFilter:['open']})

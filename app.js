@@ -1,4 +1,36 @@
 const dialog=$('dialog'), media=$('#media')
+// Warm one likely player, then reuse that exact element on tap.
+function canWarmVideo(){
+ const net=navigator.connection
+ return !document.hidden && !net?.saveData && !['slow-2g','2g'].includes(net?.effectiveType)
+}
+let warmVideo, warmTimer
+function clearWarm(){
+ clearTimeout(warmTimer)
+ if(!warmVideo)return
+ warmVideo.removeAttribute('src')
+ warmVideo.load()
+ warmVideo=null
+}
+function prepareVideo(src){
+ if(!canWarmVideo() || dialog.open || warmVideo?.getAttribute('src')===src)return
+ clearWarm()
+ warmVideo=document.createElement('video')
+ warmVideo.playsInline=true
+ warmVideo.preload='metadata'
+ warmVideo.src=src
+}
+const visibleReels=new Set()
+const nearReel=new IntersectionObserver(entries=>{
+ for(const e of entries){
+  if(e.intersectionRatio>=0.45)visibleReels.add(e.target)
+  else visibleReels.delete(e.target)
+ }
+ clearTimeout(warmTimer)
+ if(!visibleReels.size){clearWarm();return}
+ warmTimer=setTimeout(()=>prepareVideo([...visibleReels][0].dataset.video),450)
+},{threshold:[0,.45]})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearWarm()})
 let change
 function openProject(project){
  dialog.classList.toggle('player',Boolean(project.video))
@@ -41,11 +73,15 @@ function openProject(project){
      $('#position').textContent=(n+1)+' / '+total+' · '+label
      return
    }else if(project.video){
-     const v=add(media,'video')
+     const v=warmVideo?.getAttribute('src')===project.video?warmVideo:document.createElement('video')
+     if(v===warmVideo)warmVideo=null
+     clearWarm()
+     media.append(v)
+     v.preload='auto'
      v.controls=true
      v.playsInline=true
      if(project.cover)v.poster=project.cover
-     v.src=project.video
+     if(!v.hasAttribute('src'))v.src=project.video
    }else{
      const img=add(media,'img')
      img.alt=project.title+' screen '+(n+1)
@@ -97,6 +133,9 @@ dialog.onkeydown=e=>{
  if(e.key==='ArrowLeft')change(-1)
 }
 function render(category){
+ nearReel.disconnect()
+ visibleReels.clear()
+ clearWarm()
  $('#cards').replaceChildren()
  for(const project of orderedProjects){
    if(category!=='All'&&category!==project.category)continue
@@ -109,6 +148,9 @@ function render(category){
     const img=add(frame,'img')
     if(project.video){
       frame.className='reel'
+      frame.dataset.video=project.video
+      nearReel.observe(frame)
+      card.onpointerenter=card.onfocusin=()=>prepareVideo(project.video)
       frame.onclick=action
       if(project.duration)add(frame,'figcaption',project.duration)
     }
