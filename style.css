@@ -14,7 +14,7 @@ dialog{background:var(--bg);color:inherit;width:min(96%,1100px);border:none;padd
 .reel{margin:0;position:relative;cursor:pointer;background:#111827;overflow:hidden}
 .reel img{display:block;width:100%;height:clamp(350px,36vw,490px);aspect-ratio:auto;object-fit:contain;background:linear-gradient(120deg,#1a2742,#101521)}
 .reel:after,.reel figcaption{position:absolute;bottom:13px;background:#0b1025df;color:white;box-shadow:0 2px 12px #0002}
-.reel:after{content:"â–¶";left:13px;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;transition:.2s}
+.reel:after{content:"\25B6";left:13px;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;transition:.2s}
 .reel:hover:after{background:#2563eb;transform:scale(1.08)}
 .reel figcaption{right:13px;padding:3px 10px;border-radius:8px;font-weight:600;font-size:14px}
 dialog.player{width:min(96%,460px)}
