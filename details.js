@@ -27,6 +27,6 @@ window.profile = {
     {title:"Flexewo",category:"UI/UX Design",description:"I designed a workspace search experience where teams can explore private offices, compare locations and review pricing.",cover:"assets/flexewo-cover.jpg",link:"https://www.figma.com/proto/Axg5mcPS6ATj9BWNaQ4dD5/Flexewo_Website?node-id=1-141&p=f&t=CFJ4zYcTVwexHR5w-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",prototype:true,folder:"flexewo",
      pages:[["Homepage","view1",7804],["About Us","view2",4484],["Private Offices","view3",5605],["Our Locations","view4",4773],["Bandra Kurla Complex, Mumbai","view5",3211],["Plans & Pricing","view6",4123]]},
     {title:"MakanMitra",category:"UI/UX Design",description:"I designed a mobile app for home seekers to explore nearby properties, compare mortgage rates and chat directly with sellers.",cover:"assets/makanmitra.jpg",folder:"makan",caseStudy:true,
-     pages:[["Full case study","study",21313],["Home search & property details","browse",1187],["Map & profile","map",1086],["Mortgage rates & payments","finance",1365],["Property types & seller chat","chat",1251]]}
+     pages:[["Full case study","study",33568],["Home search & property details","browse",1880],["Map & profile","map",1660],["Mortgage rates & payments","finance",2160],["Property types & seller chat","chat",1900]]}
   ]
 };

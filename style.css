@@ -179,3 +179,14 @@ main .reach{background:linear-gradient(155deg,var(--wash),var(--bg) 45%,var(--pi
 }
 
 #brief #whatsappDraft{margin-top:10px;background:#087858;color:white}
+
+/* Center the MakanMitra presentation without changing the website galleries. */
+dialog[open].pageViewer.makanViewer{width:min(88vw,1040px);height:93dvh;margin:auto;border-radius:18px}
+.makanViewer #media.longpage{background:var(--soft);scrollbar-gutter:stable both-edges}
+.makanViewer .pageStrip:not(.zoomed){width:min(92%,880px);margin-inline:auto;box-shadow:0 0 0 1px var(--border)}
+.makanViewer .pageStrip img{display:block;width:100%}
+@media(max-width:720px){
+ dialog[open].pageViewer.makanViewer{width:100%;height:100dvh;border-radius:0}
+ .makanViewer #media.longpage{scrollbar-gutter:auto}
+ .makanViewer .pageStrip:not(.zoomed){width:calc(100% - 24px)}
+}

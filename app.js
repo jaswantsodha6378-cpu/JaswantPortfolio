@@ -33,6 +33,7 @@ const nearReel=new IntersectionObserver(entries=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearWarm()})
 let change
 function openProject(project){
+ dialog.classList.toggle('makanViewer',project.folder==='makan')
  dialog.classList.toggle('player',Boolean(project.video))
  dialog.classList.toggle('artwork',Boolean(project.unit))
  let n=0
@@ -53,14 +54,15 @@ function openProject(project){
      const [label,slug,height]=project.pages[n]
      const strip=add(media,'div')
      strip.className='pageStrip'
-     const step=slug==='home'?height:3240
+     const hd=project.folder==='makan'
+     const step=hd?(slug==='study'?3776:height):(slug==='home'?height:3240)
      for(let y=0;y<height;y+=step){
        const img=add(strip,'img')
-       img.width=1920
+       img.width=hd?3024:1920
        img.height=Math.min(step,height-y)
        img.alt=y?'':project.title+' — '+label
        img.loading=y?'lazy':'eager'
-       img.src='assets/'+(project.folder||'bima')+'/'+slug+'-'+(y/step)+'.jpg'
+       img.src='assets/'+(project.folder||'bima')+'/'+slug+'-'+(y/step)+(hd?'.webp':'.jpg')
      }
      strip.onclick=e=>{
        const bounds=strip.getBoundingClientRect()
